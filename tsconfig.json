@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+
+    // Umożliwia stopniową migrację (mieszanie .js/.jsx z .ts/.tsx)
+    "allowJs": true,
+
+    // Nie generuje plików .js/.d.ts obok źródeł (zajmuje się tym Vite/Webpack)
+    "noEmit": true,
+
+    // Bezpieczne i zalecane opcje
+    "strict": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true
+  },
+  "include": ["src"]
+}
