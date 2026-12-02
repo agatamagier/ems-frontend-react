@@ -48,7 +48,7 @@ const ListEmployeeComponent = () => {
   return (
     <div className="container mt-4">
       <h2>Employee List</h2>
-      <button className="btn btn-primary mb-3" onClick={addNewEmployee}>
+      <button className="btn btn-primary mb-4 mt-4" onClick={addNewEmployee}>
         Add Employee
       </button>
       {error && <div className="alert alert-danger">{error}</div>}
