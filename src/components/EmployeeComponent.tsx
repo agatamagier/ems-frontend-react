@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { createEmployee, getEmployeeById, updateEmployee, deleteEmployee } from '../services/EmployeeService'
 import { useNavigate, useParams } from 'react-router-dom'
+import axios from 'axios'
 
 const EmployeeComponent = () => {
     const [firstName, setFirstName] = useState('')
@@ -42,6 +43,7 @@ const EmployeeComponent = () => {
                     navigate('/employees', { state: { message: 'Employee updated successfully' } })
                 })
                 .catch((error) => {
+                    handleApiError(error)
                     console.error('Error updating employee:', error)
                 })
         } else {
@@ -49,11 +51,22 @@ const EmployeeComponent = () => {
             createEmployee(employee).then((response) => {
                 console.log('Employee created successfully:', response)
                 navigate('/employees', { state: { message: 'Employee hired successfully' } })
-            }).catch((error) => {
+            }).catch((error) => { 
+                handleApiError(error)
                 console.error('Error creating employee:', error)
             })
         }
     }
+function handleApiError(error: unknown) {
+    if (axios.isAxiosError(error) && error.response?.status === 409) {
+        setError(prevErrors => ({
+            ...prevErrors,
+            email: 'Pracownik z takim adresem e-mail już istnieje w bazie.'
+        }));
+    } else {
+        console.error('Błąd zapisu:', error);
+    }
+}
 
     function validateForm() {
         let isValid = true
