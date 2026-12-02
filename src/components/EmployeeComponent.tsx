@@ -61,7 +61,7 @@ function handleApiError(error: unknown) {
     if (axios.isAxiosError(error) && error.response?.status === 409) {
         setError(prevErrors => ({
             ...prevErrors,
-            email: 'Pracownik z takim adresem e-mail już istnieje w bazie.'
+            email: 'Pracownik z takim adresem e-mail już istnieje.'
         }));
     } else {
         console.error('Błąd zapisu:', error);
