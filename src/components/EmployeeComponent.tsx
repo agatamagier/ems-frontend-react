@@ -39,7 +39,7 @@ const EmployeeComponent = () => {
             updateEmployee(id, employee)
                 .then((response) => {
                     console.log('Employee updated successfully:', response)
-                    navigate('/employees')
+                    navigate('/employees', { state: { message: 'Employee updated successfully' } })
                 })
                 .catch((error) => {
                     console.error('Error updating employee:', error)
@@ -48,7 +48,7 @@ const EmployeeComponent = () => {
 
             createEmployee(employee).then((response) => {
                 console.log('Employee created successfully:', response)
-                navigate('/employees')
+                navigate('/employees', { state: { message: 'Employee hired successfully' } })
             }).catch((error) => {
                 console.error('Error creating employee:', error)
             })

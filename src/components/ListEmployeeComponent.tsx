@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getEmployees, deleteEmployee } from '../services/EmployeeService'
-import {useNavigate} from 'react-router-dom'
+import {useNavigate, useLocation} from 'react-router-dom'
 
 interface Employee {
   id: number
@@ -14,11 +14,25 @@ const ListEmployeeComponent = () => {
   const [employees, setEmployees] = useState<Employee[]>([])
   const [error, setError] = useState<string | null>(null)
 
+  const [loaded, setLoaded] = useState(false)
+  const location = useLocation()
+  const [message, setMessage] = useState<string | null>(
+    (location.state as { message?: string } | null)?.message ?? null
+  )
+
   const navigate = useNavigate()
 
   useEffect(() => {
+    // Clear navigation state so the message does not reappear after a page refresh
+    window.history.replaceState({}, '')
+  }, [])
+
+  useEffect(() => {
     getEmployees()
-      .then((data) => setEmployees(data))
+      .then((data) => {
+        setEmployees(data)
+        setLoaded(true)
+      })
       .catch(() => setError('Could not load employees.'))
   }, [])
 
@@ -40,6 +54,7 @@ const ListEmployeeComponent = () => {
       await deleteEmployee(String(id))
       setEmployees((current) => current.filter((employee) => employee.id !== id))
       setError(null)
+      setMessage('Employee has been removed')
     } catch {
       setError('Could not delete employee.')
     }
@@ -52,6 +67,10 @@ const ListEmployeeComponent = () => {
         Add Employee
       </button>
       {error && <div className="alert alert-danger">{error}</div>}
+      {message && <div className="alert alert-success">{message}</div>}
+      {loaded && employees.length === 0 && !error && (
+        <div className="alert alert-info">No employees to display</div>
+      )}
       <table className="table table-striped table-bordered">
         <thead>
           <tr>
